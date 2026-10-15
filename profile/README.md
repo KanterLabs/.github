@@ -88,7 +88,6 @@ git clone https://github.com/KanterLabs/nfl-scores.git && cd nfl-scores && make 
 | --- | --- | --- |
 | **[NFL Scores](https://github.com/KanterLabs/nfl-scores)** | Live NFL scores and an animated, drawn-on-the-field gamecast for GNOME Shell. Press <kbd>Super</kbd> + <kbd>F</kbd> and it's there. | GJS · Cairo |
 | **[ActionView](https://github.com/KanterLabs/ActionView)** | Our self-hosted GitHub Actions runners, live in the GNOME top bar: running and queued jobs, capacity, and notifications when a run fails or a job is stuck. | GJS · Cairo |
-| **[Pulse](https://github.com/KanterLabs/pulse)** | A fast GNOME command center for Spotify on Fedora, with a Rust daemon and optional headless playback. *Pre-alpha.* | GJS · Rust · D-Bus |
 | **[ncspot](https://github.com/KanterLabs/ncspot)** | A visually expressive fork of the ncspot terminal Spotify client. | Rust · TUI |
 
 ### Self-hosted platforms
