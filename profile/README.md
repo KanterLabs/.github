@@ -185,13 +185,55 @@ gnome-shell against sanitized fleet data.
 </tr>
 </table>
 
+### Gitea Actions: one disposable VM per job
+
+Repositories hosted in our Gitea run CI on **ActionRunners**. Every job gets its
+own Proxmox VM, cloned from a pinned template for that one job and destroyed
+when it finishes. A thin controller polls Gitea instead of taking webhooks,
+admits work through a single capacity ledger, and keeps runner registration on
+its own host: the only thing that enters a job VM is one single-use runner
+file. Job VMs can reach the Git server and the public web, and nothing else.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant G as Gitea Actions
+    participant C as Controller
+    participant P as Proxmox
+    participant VM as Job VM
+    C->>G: Poll for waiting jobs every 5 seconds
+    C->>C: Admit through one capacity ledger
+    C->>P: Linked clone from a pinned template
+    C->>VM: Write one single-use runner file
+    VM->>G: Pick up exactly one job
+    VM-->>G: Report results, then power off
+    C->>P: Destroy the VM and delete its runner
+```
+
+<div align="center">
+
+<img src="https://raw.githubusercontent.com/KanterLabs/.github/main/assets/actionrunners/board-live.gif" alt="The ActionRunners dashboard updating live: queued jobs are admitted, VMs boot and pick up their jobs, progress bars fill, and finished jobs move to the last column" width="820">
+
+<sub>The ActionRunners board, live. A real render of the dashboard driven by synthetic demo data.</sub>
+
+</div>
+
+- **Fast enough to be invisible:** in its first week the platform created 778
+  single-job VMs, with a median of 16.6 seconds from admission to a ready VM.
+- **Every job in its stage:** queued, provisioning, ready, running, or
+  finished, and a queued job says why it is waiting.
+- **Nothing to steal from the dashboard:** the controller pushes snapshots to
+  it, so it holds no Proxmox or Gitea credentials.
+- **Crash-safe cleanup:** an independent janitor reclaims any VM that is
+  stopped, expired, or untracked.
+
 The platform is built around a few operating principles:
 
 | Principle | In practice |
 | --- | --- |
 | **Separate trust boundaries** | Public, private, and management paths never share a route. |
 | **One front door** | Application ingress is centralized instead of exposing workloads directly. |
-| **Disposable CI** | Every job gets a clean environment instead of a shared, persistent runner. |
+| **Disposable CI** | Every job gets a clean environment instead of a shared, persistent runner: a fresh pod for GitHub, a fresh VM for Gitea. |
 | **Config in Git, secrets out** | Infrastructure changes are reviewed in Git; credentials live outside it and go only where needed. |
 | **Explicit over magic** | Changes favor visible validation and recovery paths over hidden automation. |
 
