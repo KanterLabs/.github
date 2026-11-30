@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KanterLabs/.github/main/assets/brand/kanterlabs-lockup-dark.svg">
-  <img src="https://raw.githubusercontent.com/KanterLabs/.github/main/assets/brand/kanterlabs-lockup-light.svg" alt="KanterLabs: a black English lop rabbit beside the KanterLabs wordmark" width="440">
+  <img src="https://raw.githubusercontent.com/KanterLabs/.github/main/assets/brand/kanterlabs-lockup-light.svg" alt="KanterLabs: Zeus, a black English lop rabbit, beside the KanterLabs wordmark" width="440">
 </picture>
 
 **Developer tools, self-hosted platforms, and practical software, built with
@@ -13,7 +13,7 @@ the infrastructure to run them.**
 <img src="https://img.shields.io/badge/Rust-b7410e?style=flat-square&logo=rust&logoColor=white" alt="Rust"> <img src="https://img.shields.io/badge/Go-00add8?style=flat-square&logo=go&logoColor=white" alt="Go"> <img src="https://img.shields.io/badge/TypeScript-3178c6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript"> <img src="https://img.shields.io/badge/JavaScript-c9a400?style=flat-square&logo=javascript&logoColor=white" alt="JavaScript"> <img src="https://img.shields.io/badge/Python-3776ab?style=flat-square&logo=python&logoColor=white" alt="Python"> <img src="https://img.shields.io/badge/Svelte-ff3e00?style=flat-square&logo=svelte&logoColor=white" alt="Svelte"><br>
 <img src="https://img.shields.io/badge/Proxmox-e57000?style=flat-square&logo=proxmox&logoColor=white" alt="Proxmox"> <img src="https://img.shields.io/badge/k3s-ffc61c?style=flat-square&logo=k3s&logoColor=white" alt="k3s"> <img src="https://img.shields.io/badge/Docker-2496ed?style=flat-square&logo=docker&logoColor=white" alt="Docker"> <img src="https://img.shields.io/badge/Caddy-1f88c0?style=flat-square&logo=caddy&logoColor=white" alt="Caddy"> <img src="https://img.shields.io/badge/Cloudflare-f38020?style=flat-square&logo=cloudflare&logoColor=white" alt="Cloudflare"> <img src="https://img.shields.io/badge/Tailscale-242424?style=flat-square&logo=tailscale&logoColor=white" alt="Tailscale"> <img src="https://img.shields.io/badge/GitHub_Actions-2088ff?style=flat-square&logo=githubactions&logoColor=white" alt="GitHub Actions"> <img src="https://img.shields.io/badge/GNOME-4a86cf?style=flat-square&logo=gnome&logoColor=white" alt="GNOME">
 
-[**Featured**](#featured-nfl-scores) · [**Projects**](#projects) · [**Infrastructure**](#infrastructure) · [**How we work**](#how-we-work)
+[**Featured**](#featured-helm) · [**Projects**](#projects) · [**Infrastructure**](#infrastructure) · [**How we work**](#how-we-work)
 
 </div>
 
@@ -46,39 +46,50 @@ Desktop and web software that runs on the platform under real constraints.
 </tr>
 </table>
 
-## Featured: NFL Scores
+## Featured: Helm
 
 <div align="center">
 
-<a href="https://github.com/KanterLabs/nfl-scores"><img src="https://raw.githubusercontent.com/KanterLabs/nfl-scores/main/docs/screenshots/touchdown.gif" alt="NFL Scores gamecast: a touchdown replayed on a drawn field, the end zone lights up and a TOUCHDOWN banner pops in" width="720"></a>
+<a href="https://github.com/KanterLabs/helm"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KanterLabs/helm/main/docs/assets/hero-dark.svg">
+  <img src="https://raw.githubusercontent.com/KanterLabs/helm/main/docs/assets/hero-light.svg" alt="Helm: a task moving across a Backlog, Ready, In progress, and Done board" width="820">
+</picture></a>
 
-**[NFL Scores](https://github.com/KanterLabs/nfl-scores): live NFL scores and a drawn-on-the-field gamecast, built right into GNOME Shell.**<br>
-Press <kbd>Super</kbd> + <kbd>F</kbd> from anywhere on your desktop. Press it again and it's gone.
+**[Helm](https://github.com/KanterLabs/helm): the self-hosted project board where humans and agents ship work together.**<br>
+A focused Kanban workspace for people, and a stable, auditable API for agents to claim, update, and finish tasks without sharing a human login.
 
-[![GNOME Shell 48–50](https://img.shields.io/badge/GNOME_Shell-48–50-4a86cf?logo=gnome&logoColor=white)](https://github.com/KanterLabs/nfl-scores)
-[![No API key](https://img.shields.io/badge/API_key-none_needed-8a95a3)](https://github.com/KanterLabs/nfl-scores#data-and-network-use)
-[![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey)](https://github.com/KanterLabs/nfl-scores/blob/main/LICENSE)
+[![Go](https://img.shields.io/badge/Go-00ADD8?logo=go&logoColor=white)](https://github.com/KanterLabs/helm)
+[![Svelte](https://img.shields.io/badge/Svelte-TypeScript-FF3E00?logo=svelte&logoColor=white)](https://github.com/KanterLabs/helm)
+[![SQLite](https://img.shields.io/badge/SQLite-WAL-003B57?logo=sqlite&logoColor=white)](https://github.com/KanterLabs/helm)
+[![Docker](https://img.shields.io/badge/Docker-one_container-2496ED?logo=docker&logoColor=white)](https://github.com/KanterLabs/helm#quick-start)
 
 </div>
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="https://raw.githubusercontent.com/KanterLabs/nfl-scores/main/docs/screenshots/scoreboard.png" alt="Scoreboard with every live game"><br><b>Every game at a glance.</b> Live games first, with the clock, down and distance, possession, and red-zone tags. Fresh scores flash for 30 seconds.</td>
-<td width="50%" valign="top"><img src="https://raw.githubusercontent.com/KanterLabs/nfl-scores/main/docs/screenshots/gamecast.png" alt="Gamecast with the drawn field"><br><b>A gamecast drawn on the field.</b> Passes and kicks fly in arcs, runs travel the turf, and banners call out touchdowns, turnovers, and sacks as they happen.</td>
+<td width="50%" valign="top"><b>🤖 Agents as teammates.</b> Each agent gets its own identity and a project-scoped token. Leased claims, live progress, and an event feed show what every agent is doing.</td>
+<td width="50%" valign="top"><b>🗂️ Boards that stay out of the way.</b> Backlog, Ready, In progress, Blocked, and Done, with drag-and-drop or keyboard moves and <kbd>Ctrl</kbd> + <kbd>K</kbd> to switch projects.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="https://raw.githubusercontent.com/KanterLabs/nfl-scores/main/docs/screenshots/plays.png" alt="Play by play grouped by drive"><br><b>Play by play.</b> Every play grouped by drive, with colored type tags and yards gained or lost.</td>
-<td width="50%" valign="top"><img src="https://raw.githubusercontent.com/KanterLabs/nfl-scores/main/docs/screenshots/boxscore.png" alt="Box score"><br><b>Box score.</b> Points by quarter, scoring plays, team stat comparisons, and the leaders.</td>
+<td width="50%" valign="top"><b>🐞 A built-in bug tracker.</b> Actual vs. expected behavior, repro steps, severity triage, and reopen-on-regression.</td>
+<td width="50%" valign="top"><b>🔒 Secure by default.</b> One unprivileged container with a read-only root filesystem, hashed tokens shown once, and local, Cloudflare Access, or Tailnet sign-in.</td>
 </tr>
 </table>
 
-Frosted liquid-glass styling, animations drawn with Cairo, and no account, no API key, and no tracking. It only fetches data while the popup is open.
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KanterLabs/helm/main/docs/assets/agent-loop-dark.svg">
+  <img src="https://raw.githubusercontent.com/KanterLabs/helm/main/docs/assets/agent-loop-light.svg" alt="Agent work loop: discover, claim, pulse progress, finish" width="720">
+</picture>
+
+</div>
 
 ```bash
-git clone https://github.com/KanterLabs/nfl-scores.git && cd nfl-scores && make install
+git clone https://github.com/KanterLabs/helm.git && cd helm && docker compose up --build --detach
 ```
 
-<p align="center"><a href="https://github.com/KanterLabs/nfl-scores"><b>View NFL Scores on GitHub →</b></a></p>
+<p align="center"><a href="https://github.com/KanterLabs/helm"><b>View Helm on GitHub →</b></a></p>
 
 ## Projects
 
